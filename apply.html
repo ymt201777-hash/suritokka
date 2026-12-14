@@ -703,6 +703,10 @@ footer { flex-direction: column; gap: 30px; text-align: center; }
   <!-- 申込フォーム -->
   <div id="formView">
 
+  <div class="gate-banner" id="endedBanner" style="display:none; background: rgba(200,80,80,0.12); border-left-color:#c85050;">
+    <strong>冬期講習のお申し込み受付は終了しました。</strong>　2026年12月13日（日）をもって締め切りました。以降のお申し込みは承れません。
+  </div>
+
   <div class="gate-banner" id="previewBanner" style="display:none; background: rgba(200,80,80,0.12); border-left-color:#c85050;">
     <strong>プレビューモード</strong>　公開前のチェック用表示です。送信しても申込データは保存されません（EmailJS / GAS 未接続）。
   </div>
@@ -963,6 +967,8 @@ const MAIL_TEXT = {
    MANUAL_OPEN: 公開指示が出たら true にする（false の間は日付関係なく Coming Soon 表示）
    ?preview=1 をURLに付けると MANUAL_OPEN・日付ゲートを両方バイパス（講師の公開前チェック用） */
 const MANUAL_OPEN = true;
+/* CLOSED: 申込期限を過ぎたら true にする。フォームは残したまま、送信ボタンを押せなくする */
+const CLOSED = true;
 const OPEN_DATES = {
   member: new Date('2026-11-07T09:50:00+09:00'),
   public: new Date('2026-11-21T00:00:00+09:00'),
@@ -972,6 +978,7 @@ const IS_PREVIEW = new URLSearchParams(location.search).has('preview');
 
 function getGateState() {
   if (IS_PREVIEW) return 'open';
+  if (CLOSED) return 'ended';
   if (!MANUAL_OPEN) return 'closed';
   const now = new Date();
   if (now < OPEN_DATES.member) return 'closed';
@@ -1381,6 +1388,10 @@ async function sendEmails(data) {
 async function handleSubmit(e) {
   e.preventDefault();
   // ゲート二重チェック: 受付外なら送信させない
+  if (getGateState() === 'ended') {
+    showStatus('error', '冬期講習のお申し込み受付は終了しました。');
+    return;
+  }
   if (getGateState() === 'closed') {
     showStatus('error', 'お申し込み受付期間外です。');
     return;
@@ -1462,6 +1473,13 @@ function applyGate() {
     return false;
   }
   formView.classList.add('show');
+  if (state === 'ended') {
+    // 受付終了。フォームは残すが、送信ボタンは押せない
+    document.getElementById('endedBanner').style.display = 'block';
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.querySelector('span').textContent = '申込は終了しました';
+  }
   if (IS_PREVIEW) {
     document.getElementById('previewBanner').style.display = 'block';
   }
