@@ -160,7 +160,7 @@ master ブランチに push すると Vercel が自動デプロイします。�
 
 - EmailJS（塾宛・申込者宛）と GAS は `apply.html` と同じものを使います。申込者宛テンプレート `template_x1xi9dh` は、`is_event` に値があると説明会用の本文、なければ従来の講習用の本文になります。説明会側の可変文言は `EVENT_PLACE` / `EVENT_NOTES` です
 - 塾宛テンプレートにはご連絡事項の欄がないため、`course_list` の末尾に入れて送っています
-- 個別相談は先着順です。予約専用の GAS（`CONSULT_GAS_URL`、講習用とは別）のシートが正で、行を消すと枠が戻り、「時間」列に `15:30〜15:45` の形で書き足すと埋まります。枠を変えるときは `CONSULT_SLOTS` と GAS の `SLOTS` を両方直します
+- 個別相談は先着順です。講習と同じスプレッドシートの「個別相談予約」タブが正で（GAS は `?action=consult_slots` で埋まった枠を返し、`action: 'reserve_consult'` の POST で枠を押さえる）、行を消すと枠が戻り、「時間」列に `15:30〜15:45` の形で書き足すと埋まります。枠を変えるときは ページと GAS の `CONSULT_SLOTS` を両方直します
 - **現在は直リンクのみ（講師の確認中）**。トップからのリンクなし・sitemap なし・`noindex` です。全公開するときは「説明会ページを直リンクのみにする」コミットを `git revert` すると、トップの案内リンク・sitemap・noindex 解除がまとめて戻ります（この行も消えます）
 - 終了後は `CLOSED = true` にし、`index.html` の案内リンク（`.event-band`）を外します
 - `?preview=1` のとき、または suritokka.com 以外のドメインでは、メール送信・記録・計測をしません

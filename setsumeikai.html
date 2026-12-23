@@ -713,10 +713,9 @@ const EVENT_NOTES = [
   '・ご都合が変わった場合は、このメールへの返信またはLINEでお知らせください。',
 ];
 const CONSULT_NOTE = '・個別相談は、ご予約の時間にお越しください。';
-/* 個別相談：15分＋予備5分の20分間隔・先着順。空き状況は予約用GASのシートが正
+/* 個別相談：15分＋予備5分の20分間隔・先着順。空き状況は申込シートの「個別相談予約」タブが正
    （シートの行を消すと枠が戻り、「時間」列に書き足すと埋まる）。
    枠を変えるときは、GAS の SLOTS も同じ文字にそろえる */
-const CONSULT_GAS_URL = '';
 const CONSULT_SLOTS = ['15:30〜15:45', '15:50〜16:05', '16:10〜16:25', '16:30〜16:45', '16:50〜17:05',
   '17:10〜17:25', '17:30〜17:45', '17:50〜18:05', '18:10〜18:25', '18:30〜18:45'];
 
@@ -807,9 +806,9 @@ async function loadBooked() {
   const st = document.getElementById('slotStatus');
   st.textContent = '空き状況を読み込んでいます…';
   try {
-    const res = await fetch(CONSULT_GAS_URL + '?t=' + Date.now());
+    const res = await fetch(GAS_WEBAPP_URL + '?action=consult_slots&t=' + Date.now());
     const d = await res.json();
-    if (!d.ok) throw new Error('booked');
+    if (!d.ok || !Array.isArray(d.booked)) throw new Error('booked');
     booked = new Set(d.booked);
     slotsReady = true;
     st.textContent = CONSULT_SLOTS.every(s => booked.has(s)) ? '個別相談の枠はすべて埋まりました。' : '';
@@ -823,15 +822,15 @@ async function loadBooked() {
 /* 枠を押さえる。true=確保 / false=先に埋まっていた / 通信失敗は例外 */
 async function reserve(data) {
   if (IS_PREVIEW) return true;
-  const res = await fetch(CONSULT_GAS_URL, {
+  const res = await fetch(GAS_WEBAPP_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify({ slot: data.consult_slot, name: data.parent_name + '（' + data.student_name + '）', token: bookingToken }),
+    body: JSON.stringify({ action: 'reserve_consult', slot: data.consult_slot, name: data.parent_name + '（' + data.student_name + '）', token: bookingToken }),
   });
   const d = await res.json();
   if (d.ok) return true;
   if (d.reason === 'taken') return false;
-  throw new Error('reserve: ' + d.reason);
+  throw new Error('reserve: ' + (d.reason || d.error));
 }
 
 function showStatus(type, msg) {
