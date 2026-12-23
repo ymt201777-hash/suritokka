@@ -34,6 +34,7 @@ master ブランチに push すると Vercel が自動デプロイします。�
 | `iwakura.html` | 岩倉校（超集中自習室。写真・住所・地図） |
 | `legal.html` | 特定商取引法表記 |
 | `kokugo.html` | 共通テスト国語対策講座（案内＋申込フォームを1枚に内蔵） |
+| `setsumeikai.html` | 中学生向け入塾説明会（案内＋申込フォームを1枚に内蔵） |
 | `booking.html` | 無料体験予約フォーム |
 | `apply.html` | 季節講習 申込フォーム |
 | `apply-complete.html` | 申込完了ページ |
@@ -152,6 +153,15 @@ master ブランチに push すると Vercel が自動デプロイします。�
 - 末尾の JS に `MANUAL_OPEN` と `CLOSED` の運用フラグがあります（`intensive.html` と同じ意味）
 - 送信後は `/apply-complete` へ遷移します。`apply-complete.html` は `total_label` `total_text` `back_url` `back_label` `hide_material` が申込データに入っていればそれを優先します（月額制の講座や、購入必要教材のない講座のため）
 - **EmailJS の自動返信テンプレートは季節講習と共用**です。注意事項の文面は `MAIL_TEXT` から差し込むので、講習ごとにテンプレートを触る必要はありません
+
+## 入塾説明会（`setsumeikai.html`）
+
+2027年1月24日の中学生向け入塾説明会のページです。
+
+- 塾宛メールと GAS は `apply.html` と同じ送信先です。申込者宛の自動返信は、講習用テンプレートに支払い・教材の文面が入るため送っていません。説明会用テンプレートを作ったら `EMAILJS_TEMPLATE_USER` に ID を入れ、完了画面の「確認メールは送信されません」を書き換えます
+- 個別相談は希望制で、塾からの連絡で確定します。埋まった枠は `CONSULT_SLOTS` に `full: true` を書くと選べなくなります
+- 終了後は `CLOSED = true` にします
+- `?preview=1` のとき、または suritokka.com 以外のドメインでは、メール送信・記録・計測をしません
 
 ## SEO / OGP
 
