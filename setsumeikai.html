@@ -589,7 +589,7 @@ fieldset.field { border: none; }
       <div class="form-section">
         <div class="section-label">Application</div>
         <h2 class="form-section-title">参加のお申し込み</h2>
-        <p class="form-section-desc">ごきょうだいで参加される場合は、ご連絡事項にお名前と学年をお書きください。</p>
+        <p class="form-section-desc">確認メールをお送りしますので、受信できるメールアドレスをご入力ください。ごきょうだいで参加される場合は、ご連絡事項にお名前と学年をお書きください。</p>
 
         <fieldset class="field" id="sessionField">
           <legend>参加する時間帯<span class="req">必須</span></legend>
@@ -643,7 +643,8 @@ fieldset.field { border: none; }
     <p>ありがとうございます。当日お会いできるのを楽しみにしています。</p>
     <dl id="doneList"></dl>
     <p id="doneConsult" hidden>個別相談の時間は、塾からのご連絡をもって確定となります。</p>
-    <p>確認メールは送信されません。この画面をスクリーンショットなどで残しておいてください。変更がある場合は、<a href="tel:07091514306">070-9151-4306</a> または <a href="mailto:inuyama@suritokka.com">inuyama@suritokka.com</a> までご連絡ください。</p>
+    <p id="doneMail"></p>
+    <p>変更がある場合は、<a href="tel:07091514306">070-9151-4306</a> または <a href="mailto:inuyama@suritokka.com">inuyama@suritokka.com</a> までご連絡ください。</p>
   </div>
 
   <div id="closedView" style="display:none;">
@@ -681,10 +682,8 @@ fieldset.field { border: none; }
 const EMAILJS_PUBLIC_KEY = 'LI36yHTHbw37mvKeA';
 const EMAILJS_SERVICE_ID = 'service_64j7iqj';
 const EMAILJS_TEMPLATE_OWNER = 'template_e6nv6f4';   // 塾長宛
-/* 申込者宛の自動返信。講習用テンプレートは支払い・教材の文面が入るため使わない。
-   説明会用のテンプレートを EmailJS に作ったら、ここに ID を入れると送信される
-   （そのときは完了画面の「確認メールは送信されません」も書き換える） */
-const EMAILJS_TEMPLATE_USER = '';
+/* 申込者宛の自動返信。講習と同じテンプレートで、is_event が入っていると説明会用の本文に切り替わる */
+const EMAILJS_TEMPLATE_USER = 'template_x1xi9dh';
 const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbz1AhTLYkaZnTpjBxWrdWw1k7AFMlYZMjSYmkYTqqbDq5Ru6nmgGfYb8PZVmaBYBfAb/exec';
 
 /* ============================================================
@@ -696,6 +695,14 @@ const SESSIONS = [
   { id: 'setsumeikai-chu12',    label: '13:40〜14:10　新中1・新中2向け' },
   { id: 'setsumeikai-chu3',     label: '14:20〜15:30　公立中学 新中3向け' },
 ];
+/* 自動返信メールの文面 */
+const EVENT_PLACE = '犬山市民交流センター フロイデ\n愛知県犬山市松本町4-21（名鉄「犬山駅」から徒歩5分）';
+const EVENT_NOTES = [
+  '・お車の方は、フロイデの駐車場にお停めください。',
+  '・当日は13:00から、別室を自習室として開放しています。お子さまは、いま取り組んでいる教材をお持ちください。',
+  '・ご都合が変わった場合は、このメールへの返信またはLINEでお知らせください。',
+];
+const CONSULT_NOTE = '・個別相談の時間は、塾からのご連絡をもって確定となります。';
 /* 個別相談：15分＋予備5分の20分間隔。埋まった枠は full: true にすると選べなくなる */
 const CONSULT_SLOTS = [
   { label: '15:30〜15:45' },
@@ -738,7 +745,8 @@ function getFormData() {
     parent_phone: v('phone'),
     message: v('message'),
     course_count: picked.length,
-    course_list: lines + '\n\n【参加される方】' + v('who') + '\n【お住まいの県】' + v('pref') + '\n【個別相談】\n' + consult,
+    course_list: lines + '\n\n【参加される方】' + v('who') + '\n【お住まいの県】' + v('pref') + '\n【個別相談】\n' + consult
+      + '\n【ご連絡事項・相談したいこと】\n' + (v('message') || 'なし'),   // 塾宛テンプレートに message 欄がないのでここに入れる
     course_ids: picked.map(s => s.id).join(','),
     mock_count: '', mock_list: '（選択なし）', mock_ids: '',
     payment_text: '参加費無料', transfer_deadline: '', cancel_text: '', meeting_text: '',
@@ -746,7 +754,10 @@ function getFormData() {
     total_price: '無料', total_price_num: 0,
     submitted_at: new Date().toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' }),
     honeypot: fd.get('hp_field_x7') || '',
-    /* 画面表示・入力チェック用 */
+    /* 自動返信（説明会用の本文）・画面表示・入力チェック用 */
+    is_event: 'true',
+    event_place: EVENT_PLACE,
+    event_notes: (consult === '希望しない' ? EVENT_NOTES : [CONSULT_NOTE, ...EVENT_NOTES]).join('\n'),
     sessions_text: picked.map(s => s.label).join('\n'),
     consult_text: consult,
     wants_consult: consult !== '希望しない',
@@ -792,16 +803,23 @@ async function sendToGAS(data) {
   });
 }
 
+/* 塾宛が送れなければエラー。自動返信だけの失敗は申込成立とみなし、false を返して画面で伝える */
 async function sendEmails(data) {
-  if (IS_PREVIEW) return;
+  if (IS_PREVIEW) return true;
   await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_OWNER, data);
-  // 自動返信だけが失敗しても、申込は塾に届いているので完了扱いにする
-  if (EMAILJS_TEMPLATE_USER) {
-    await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_USER, data).catch(e => console.error('自動返信失敗:', e));
+  try {
+    await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_USER, data);
+    return true;
+  } catch (e) {
+    console.error('自動返信失敗:', e);
+    return false;
   }
 }
 
-function showDone(d) {
+function showDone(d, mailed) {
+  document.getElementById('doneMail').textContent = mailed
+    ? '確認メールをお送りしました。届かない場合は、迷惑メールフォルダもご確認ください。'
+    : '確認メールをお送りできませんでしたが、お申し込みは受け付けています。この画面をスクリーンショットなどで残しておいてください。';
   const rows = [
     ['参加する時間帯', d.sessions_text],
     ['お名前', d.parent_name + ' 様（生徒：' + d.student_name + ' さん）'],
@@ -837,13 +855,13 @@ form.addEventListener('submit', async e => {
   label.textContent = '送信中...';
   showStatus('', '');
   try {
-    await sendEmails(data);
+    const mailed = await sendEmails(data);
     sendToGAS(data).catch(e => console.error('GAS記録失敗:', e));
     if (!IS_PREVIEW) {
       if (typeof fbq === 'function') fbq('track', 'Lead', { content_name: SESSION_LABEL });
       if (typeof gtag === 'function') gtag('event', 'generate_lead', { form_name: 'setsumeikai' });
     }
-    showDone(data);
+    showDone(data, mailed);
   } catch (e2) {
     console.error(e2);
     showStatus('error', '送信に失敗しました。時間をおいてもう一度お試しいただくか、070-9151-4306 までお電話ください。');
