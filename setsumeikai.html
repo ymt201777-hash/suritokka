@@ -43,7 +43,7 @@ src="https://www.facebook.com/tr?id=753103923459321&ev=PageView&noscript=1"
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://www.suritokka.com/setsumeikai">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Noto+Serif+JP:wght@200;300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Noto+Serif+JP:wght@200;300;400;600&display=swap" rel="stylesheet">
 <style>
   :root {
     --ink: #0e0c0a;
@@ -372,21 +372,28 @@ footer { flex-direction: column; gap: 30px; text-align: center; }
 /* 当日の時間割 */
 .slot-row { display: grid; grid-template-columns: 150px 1fr; gap: 32px; padding: 32px 0; border-top: 1px solid rgba(14,12,10,0.12); }
 .slot-row:last-of-type { border-bottom: 1px solid rgba(14,12,10,0.12); }
-.slot-time { font-family: var(--serif-en); font-weight: 400; font-size: 32px; line-height: 1.1; }
-.slot-time small { display: block; margin-top: 8px; font-size: 16px; color: rgba(14,12,10,0.6); }
+.slot-time { font-weight: 600; font-size: 28px; line-height: 1.2; letter-spacing: 0.02em; font-feature-settings: 'lnum', 'tnum'; }
+.slot-time small { display: block; margin-top: 6px; font-weight: 600; font-size: 18px; color: rgba(14,12,10,0.75); }
 .slot-row h3 { font-weight: 400; font-size: 19px; letter-spacing: 0.06em; line-height: 1.7; }
 .slot-who { margin-top: 4px; font-size: 13.5px; letter-spacing: 0.04em; line-height: 1.9; color: rgba(14,12,10,0.65); }
 .slot-text { margin-top: 12px; font-size: 14.5px; letter-spacing: 0.04em; line-height: 2.1; }
 .slot-main { background: var(--ink); color: var(--cream); margin: 0 -32px; padding: 40px 32px; border-top: none; }
-.slot-main .slot-who, .slot-main .slot-time small { color: rgba(244,239,230,0.7); }
+.slot-main .slot-who { color: rgba(244,239,230,0.7); }
+.slot-main .slot-time small { color: rgba(244,239,230,0.85); }
 .slot-main + .slot-row { border-top: none; }
 .parts { list-style: none; margin-top: 24px; }
-.parts li { display: grid; grid-template-columns: 118px 1fr; gap: 16px; padding: 16px 0; border-top: 1px solid rgba(244,239,230,0.18); font-size: 14.5px; line-height: 1.9; letter-spacing: 0.04em; }
-.parts time { font-family: var(--serif-en); font-weight: 400; font-size: 16px; color: var(--warm-mid); }
+.parts li { display: grid; grid-template-columns: 124px 1fr; gap: 16px; padding: 16px 0; border-top: 1px solid rgba(244,239,230,0.18); font-size: 14.5px; line-height: 1.9; letter-spacing: 0.04em; }
+.parts time { font-weight: 600; font-size: 15px; letter-spacing: 0; color: #e0d2b6; white-space: nowrap; font-feature-settings: 'lnum', 'tnum'; }
 .parts strong { font-weight: 400; font-size: 15.5px; }
 .parts span { display: block; color: rgba(244,239,230,0.75); }
-.side-room { margin-top: 28px; padding: 22px 26px; background: rgba(200,184,154,0.18); font-size: 14.5px; line-height: 2.1; letter-spacing: 0.04em; }
-.side-room strong { font-weight: 400; }
+.study-section { margin: 0 -32px 80px; background: #e6dac4; }
+.study-section img { display: block; width: 100%; height: auto; }
+.study-body { padding: 40px 32px 36px; }
+.study-body h2 { font-weight: 400; font-size: clamp(22px, 3vw, 30px); letter-spacing: 0.06em; line-height: 1.6; }
+.study-time { margin: 10px 0 20px; font-weight: 600; font-size: 16px; line-height: 1.8; }
+.study-body p:not(.study-time):not(.study-cap) { font-size: 15px; letter-spacing: 0.04em; line-height: 2.2; }
+.study-body p + p:not(.study-cap):not(.study-time) { margin-top: 12px; }
+.study-cap { margin-top: 20px; font-size: 13px; line-height: 1.8; color: rgba(14,12,10,0.7); }
 
 .info-label { font-size: 13px; letter-spacing: 0.1em; min-width: 140px; }
 .info-value { font-size: 15px; letter-spacing: 0.04em; }
@@ -418,6 +425,8 @@ fieldset.field { border: none; }
 @media (max-width: 768px) {
   .slot-row { grid-template-columns: 1fr; gap: 12px; padding: 28px 0; }
   .slot-time small { display: inline; margin-left: 6px; }
+  .study-section { margin: 0 -24px 64px; }
+  .study-body { padding: 32px 24px; }
   .slot-main { margin: 0 -24px; padding: 36px 24px; }
   .parts li { grid-template-columns: 1fr; gap: 2px; }
   .info-value { font-size: 14.5px; }
@@ -535,23 +544,33 @@ fieldset.field { border: none; }
         <h3>公立中学 新中3向け</h3>
         <p class="slot-who">現在 中2の方（愛知・岐阜）</p>
         <ul class="parts">
-          <li><time>14:20 – 15:00</time><div><strong>3月からの5教科の授業</strong><span>数学：高橋 祐一郎</span><span>理科・社会：杉村 優一</span><span>国語・英語：匠 先生</span></div></li>
-          <li><time>15:00 – 15:15</time><div><strong>愛知県の高校入試</strong><span>入試までの1年の流れと、模試・内申の考え方</span></div></li>
-          <li><time>15:15 – 15:30</time><div><strong>岐阜県の高校入試</strong><span>入試までの1年の流れと、校内順位が出ない中で自分の立ち位置をどうつかむか</span></div></li>
+          <li><time>14:20〜15:00</time><div><strong>3月からの5教科の授業</strong><span>数学：高橋 祐一郎</span><span>理科・社会：杉村 優一</span><span>国語・英語：匠 先生</span></div></li>
+          <li><time>15:00〜15:15</time><div><strong>愛知県の高校入試</strong><span>愛知県の生徒が取り組むべき入試までの勉強と、大学受験でつまずかないための高校入試の勉強</span></div></li>
+          <li><time>15:15〜15:30</time><div><strong>岐阜県の高校入試</strong><span>岐阜県の生徒が取り組むべき入試までの勉強と、大学受験でつまずかないための高校入試の勉強</span></div></li>
         </ul>
       </div>
     </div>
 
     <div class="slot-row">
-      <div class="slot-time">15:30<small>〜</small></div>
+      <div class="slot-time">15:30<small>〜 19:00</small></div>
       <div>
         <h3>個別相談（予約制）</h3>
         <p class="slot-who">学年を問わず、ご希望の方・1組15分</p>
-        <p class="slot-text">高橋と杉村が、学習や進路のご相談を一緒にうかがいます。</p>
+        <p class="slot-text">勉強の進め方や進路、入塾のことなど、講師に直接ご相談いただけます。</p>
       </div>
     </div>
 
-    <p class="side-room"><strong>自習室も開けています。</strong><br>当日は13:00から、別の部屋を自習室として開放します。説明会や個別相談の前後に、お子さまはそのまま勉強していただけます。勉強道具をお持ちください。</p>
+  </div>
+
+  <div class="study-section">
+    <img src="photo_study1f_1.jpg" alt="犬山校の自習室。仕切りのある個別ブースと長机が並んでいる" width="900" height="453" loading="lazy" decoding="async">
+    <div class="study-body">
+      <h2>自習室を、当日そのまま体験。</h2>
+      <p class="study-time">当日13:00から、別室を自習室として開放</p>
+      <p>塾で伸びるかどうかは、授業のない時間にどれだけ自分で解くかで決まります。だから当塾は、自習室を毎日8:00から22:00まで、年中無休で開けています。</p>
+      <p>説明会の日も、一部屋をまるごと自習室にします。保護者の方が説明を聞いている間も、個別相談を待つ間も、お子さまは勉強を進められます。ぜひ、いま取り組んでいる教材を持ってお越しください。</p>
+      <p class="study-cap">写真は犬山校の自習室です。当日の会場はフロイデの一室になります。</p>
+    </div>
   </div>
 
   <div class="info-section">
@@ -559,7 +578,7 @@ fieldset.field { border: none; }
     <div class="info-grid">
       <div class="info-item"><span class="info-label">日時</span><span class="info-value">2027年1月24日（日）13:00〜<span class="info-sub">ご希望の時間帯だけの参加で大丈夫です。</span></span></div>
       <div class="info-item"><span class="info-label">会場</span><span class="info-value">犬山市民交流センター フロイデ<span class="info-sub">愛知県犬山市松本町4-21（名鉄「犬山駅」から徒歩5分）<br><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%8A%AC%E5%B1%B1%E5%B8%82%E6%B0%91%E4%BA%A4%E6%B5%81%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%95%E3%83%AD%E3%82%A4%E3%83%87" target="_blank" rel="noopener">地図を見る</a>　※当塾の校舎ではありませんので、ご注意ください。</span></span></div>
-      <div class="info-item"><span class="info-label">駐車場</span><span class="info-value">あり<span class="info-sub">台数に限りがあります。</span></span></div>
+      <div class="info-item"><span class="info-label">駐車場</span><span class="info-value">フロイデの駐車場にお停めください。</span></div>
       <div class="info-item"><span class="info-label">対象</span><span class="info-value">新中1・新中2・新中3の生徒と保護者の方<span class="info-sub">保護者の方のみのご参加も歓迎です。</span></span></div>
       <div class="info-item"><span class="info-label">参加費</span><span class="info-value">無料</span></div>
     </div>
@@ -687,6 +706,8 @@ const CONSULT_SLOTS = [
   { label: '17:10〜17:25' },
   { label: '17:30〜17:45' },
   { label: '17:50〜18:05' },
+  { label: '18:10〜18:25' },
+  { label: '18:30〜18:45' },
 ];
 
 /* 受付終了後は true にする（「申込は終了しました」の表示に差し替わる） */
