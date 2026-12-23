@@ -655,6 +655,22 @@ footer { flex-direction: column; gap: 30px; text-align: center; }
   .footer-nap-campus { display: block; min-width: 0; text-align: center; margin-bottom: 2px; }
   .footer-bottom { flex-direction: column; gap: 14px; }
 }
+
+/* 入塾説明会の案内（2027年1月24日の終了後に、下の <a class="event-band"> ごと外す） */
+.event-band {
+  display: flex; align-items: center; justify-content: space-between; gap: 32px;
+  max-width: 880px; margin: 0 auto 80px; padding: 32px 36px;
+  background: #0e0c0a; color: #f4efe6; text-decoration: none;
+  transition: opacity 0.3s;
+}
+.event-band:hover { opacity: 0.85; }
+.event-band-title { display: block; font-weight: 400; font-size: 21px; letter-spacing: 0.06em; line-height: 1.6; }
+.event-band-date { display: block; margin-top: 6px; font-weight: 600; font-size: 16px; letter-spacing: 0.03em; line-height: 1.8; }
+.event-band-text { display: block; margin-top: 4px; font-size: 14px; letter-spacing: 0.04em; line-height: 1.9; color: rgba(244,239,230,0.8); }
+.event-band-more { flex-shrink: 0; padding: 12px 24px; border: 1px solid rgba(244,239,230,0.6); font-size: 14px; letter-spacing: 0.08em; }
+@media (max-width: 768px) {
+  .event-band { flex-direction: column; align-items: flex-start; gap: 20px; margin: 0 24px 64px; padding: 28px 24px; }
+}
 </style>
 <script type="application/ld+json">
 {
@@ -774,6 +790,16 @@ footer { flex-direction: column; gap: 30px; text-align: center; }
     <div class="hero-scroll-line"></div>
   </div>
 </section>
+
+<!-- ========== 入塾説明会の案内 ========== -->
+<a class="event-band" href="/setsumeikai">
+  <span>
+    <span class="event-band-title">中学生向け 入塾説明会</span>
+    <span class="event-band-date">2027年1月24日（日）13:00〜　犬山市民交流センター フロイデ</span>
+    <span class="event-band-text">参加無料。公立新中3は、3月から5教科の授業になります。</span>
+  </span>
+  <span class="event-band-more">詳細・お申し込み&nbsp;&rarr;</span>
+</a>
 
 <!-- ========== Features ========== -->
 <section class="features">
