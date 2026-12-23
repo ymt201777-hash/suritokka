@@ -365,7 +365,7 @@ footer { flex-direction: column; gap: 30px; text-align: center; }
 .jump { display: inline-block; margin-top: 32px; padding: 14px 40px; background: var(--ink); color: var(--cream); font-size: 14px; letter-spacing: 0.14em; transition: opacity 0.3s; }
 .jump:hover { opacity: 0.75; }
 /* 日本語の小見出しは既定の色だと薄いので濃くする */
-.day-section .section-label, .info-section .section-label { font-family: var(--serif-jp); font-weight: 400; font-size: 14px; letter-spacing: 0.16em; color: #7d6a48; }
+.day-section .section-label, .teacher-section .section-label, .info-section .section-label { font-family: var(--serif-jp); font-weight: 400; font-size: 14px; letter-spacing: 0.16em; color: #7d6a48; }
 .lead-section, .day-section { margin-bottom: 80px; }
 .lead-head { font-weight: 300; font-size: clamp(21px, 3vw, 30px); letter-spacing: 0.08em; line-height: 1.8; margin-bottom: 24px; }
 .lead-text { font-size: 15px; letter-spacing: 0.05em; line-height: 2.3; }
@@ -388,6 +388,13 @@ footer { flex-direction: column; gap: 30px; text-align: center; }
 .parts time { font-weight: 600; font-size: 15px; letter-spacing: 0; color: #e0d2b6; white-space: nowrap; font-feature-settings: 'lnum', 'tnum'; }
 .parts strong { font-weight: 400; font-size: 15.5px; }
 .parts span { display: block; color: rgba(244,239,230,0.75); }
+.teacher-section { margin-bottom: 80px; }
+.teachers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.teacher img { display: block; width: 132px; height: auto; margin-bottom: 8px; }
+.teacher h3 { font-weight: 600; font-size: 19px; letter-spacing: 0.06em; line-height: 1.6; }
+.teacher-name { font-size: 15px; letter-spacing: 0.04em; line-height: 1.9; }
+.teacher-rec { margin-top: 4px; font-size: 14px; letter-spacing: 0.03em; line-height: 1.8; color: rgba(14,12,10,0.7); }
+.teacher-link { display: inline-block; margin-top: 28px; padding-bottom: 2px; font-size: 14px; letter-spacing: 0.06em; border-bottom: 1px solid var(--warm-mid); }
 .study-section { margin: 0 -32px 80px; background: #e6dac4; }
 .study-section img { display: block; width: 100%; height: auto; }
 .study-body { padding: 40px 32px 36px; }
@@ -435,6 +442,10 @@ fieldset.field { border: none; }
 @media (max-width: 768px) {
   .slot-row { grid-template-columns: 1fr; gap: 12px; padding: 28px 0; }
   .slot-time small { display: inline; margin-left: 6px; }
+  .teachers { grid-template-columns: 1fr; gap: 20px; }
+  .teacher { display: grid; grid-template-columns: 104px 1fr; gap: 16px; align-items: center; }
+  .teacher img { width: 104px; margin: 0; }
+  .teacher-rec br { display: none; }
   .study-section { margin: 0 -24px 64px; }
   .study-body { padding: 32px 24px; }
   .slot-main { margin: 0 -24px; padding: 36px 24px; }
@@ -554,7 +565,7 @@ fieldset.field { border: none; }
         <h3>公立中学 新中3向け</h3>
         <p class="slot-who">現在 中2の方（愛知・岐阜）</p>
         <ul class="parts">
-          <li><time>14:20〜15:00</time><div><strong>3月からの5教科の授業</strong><span>数学：高橋 祐一郎</span><span>英語・国語：匠 先生</span><span>理科・社会：杉村 優一</span></div></li>
+          <li><time>14:20〜15:00</time><div><strong>3月からの5教科の授業</strong><span>数学、英語・国語、理科・社会の順に、それぞれの担当講師が授業の内容と進め方をお話しします。</span></div></li>
           <li><time>15:00〜15:15</time><div><strong>愛知県の高校入試</strong><span>愛知県の生徒が取り組むべき入試までの勉強と、大学受験でつまずかないための高校入試の勉強</span></div></li>
           <li><time>15:15〜15:30</time><div><strong>岐阜県の高校入試</strong><span>岐阜県の生徒が取り組むべき入試までの勉強と、大学受験でつまずかないための高校入試の勉強</span></div></li>
         </ul>
@@ -570,6 +581,38 @@ fieldset.field { border: none; }
       </div>
     </div>
 
+  </div>
+
+  <!-- 実績は instructors.html の要約（正は instructors.html） -->
+  <div class="teacher-section">
+    <div class="section-label">教科担当講師</div>
+    <div class="teachers">
+      <div class="teacher">
+        <img src="sugaku_koshi.png" alt="" width="705" height="702" loading="lazy" decoding="async">
+        <div>
+          <h3>数学</h3>
+          <p class="teacher-name">高橋 祐一郎（塾長）</p>
+          <p class="teacher-rec">データ解析の全国大会で<br>最優秀賞</p>
+        </div>
+      </div>
+      <div class="teacher">
+        <img src="eigo_koshi.png" alt="" width="705" height="702" loading="lazy" decoding="async">
+        <div>
+          <h3>英語・国語</h3>
+          <p class="teacher-name">匠 先生</p>
+          <p class="teacher-rec">全統記述模試 <br>全国1位</p>
+        </div>
+      </div>
+      <div class="teacher">
+        <img src="rika_koshi.png" alt="" width="705" height="702" loading="lazy" decoding="async">
+        <div>
+          <h3>理科・社会</h3>
+          <p class="teacher-name">杉村 優一（岩倉校室長）</p>
+          <p class="teacher-rec">東京大学 → <br>東京大学大学院</p>
+        </div>
+      </div>
+    </div>
+    <a class="teacher-link" href="/instructors" target="_blank" rel="noopener">講師紹介を見る&nbsp;&rarr;</a>
   </div>
 
   <div class="study-section">
