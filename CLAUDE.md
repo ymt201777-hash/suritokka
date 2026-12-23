@@ -161,6 +161,7 @@ master ブランチに push すると Vercel が自動デプロイします。�
 - EmailJS（塾宛・申込者宛）と GAS は `apply.html` と同じものを使います。申込者宛テンプレート `template_x1xi9dh` は、`is_event` に値があると説明会用の本文、なければ従来の講習用の本文になります。説明会側の可変文言は `EVENT_PLACE` / `EVENT_NOTES` です
 - 塾宛テンプレートにはご連絡事項の欄がないため、`course_list` の末尾に入れて送っています
 - 個別相談は希望制で、塾からの連絡で確定します。埋まった枠は `CONSULT_SLOTS` に `full: true` を書くと選べなくなります
+- **現在は直リンクのみ（講師の確認中）**。トップからのリンクなし・sitemap なし・`noindex` です。全公開するときは「説明会ページを直リンクのみにする」コミットを `git revert` すると、トップの案内リンク・sitemap・noindex 解除がまとめて戻ります（この行も消えます）
 - 終了後は `CLOSED = true` にし、`index.html` の案内リンク（`.event-band`）を外します
 - `?preview=1` のとき、または suritokka.com 以外のドメインでは、メール送信・記録・計測をしません
 
