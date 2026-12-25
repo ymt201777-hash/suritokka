@@ -619,7 +619,7 @@ fieldset.field { border: none; }
     <img src="photo_study1f_1.jpg" alt="犬山校の自習室。仕切りのある個別ブースと長机が並んでいる" width="900" height="453" loading="lazy" decoding="async">
     <div class="study-body">
       <h2>自習室を、当日そのまま体験。</h2>
-      <p class="study-time">当日13:00から、204号室を自習室として開放</p>
+      <p class="study-time">当日13:00から、203号室を自習室として開放</p>
       <p>塾で伸びるかどうかは、授業のない時間にどれだけ自分で解くかで決まります。だから当塾は、自習室を毎日8:00から22:00まで、年中無休で開けています。</p>
       <p>説明会の日も、一部屋をまるごと自習室にします。保護者の方が説明を聞いている間も、個別相談を待つ間も、お子さまは勉強を進められます。ぜひ、いま取り組んでいる教材を持ってお越しください。</p>
       <p class="study-cap">写真は犬山校の自習室です。当日の会場はフロイデの一室になります。</p>
@@ -630,7 +630,7 @@ fieldset.field { border: none; }
     <div class="section-label">開催概要</div>
     <div class="info-grid">
       <div class="info-item"><span class="info-label">日時</span><span class="info-value">2027年1月24日（日）13:00〜<span class="info-sub">ご希望の時間帯だけの参加で大丈夫です。</span></span></div>
-      <div class="info-item"><span class="info-label">会場</span><span class="info-value">犬山市民交流センター フロイデ<br>説明会・個別相談：203号室／自習室：204号室<span class="info-sub">愛知県犬山市松本町4-21（名鉄「犬山駅」から徒歩5分）<br><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%8A%AC%E5%B1%B1%E5%B8%82%E6%B0%91%E4%BA%A4%E6%B5%81%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%95%E3%83%AD%E3%82%A4%E3%83%87" target="_blank" rel="noopener">地図を見る</a>　※当塾の校舎ではありませんので、ご注意ください。</span></span></div>
+      <div class="info-item"><span class="info-label">会場</span><span class="info-value">犬山市民交流センター フロイデ<br>説明会・個別相談：204号室／自習室：203号室<span class="info-sub">愛知県犬山市松本町4-21（名鉄「犬山駅」から徒歩5分）<br><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%8A%AC%E5%B1%B1%E5%B8%82%E6%B0%91%E4%BA%A4%E6%B5%81%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%95%E3%83%AD%E3%82%A4%E3%83%87" target="_blank" rel="noopener">地図を見る</a>　※当塾の校舎ではありませんので、ご注意ください。</span></span></div>
       <div class="info-item"><span class="info-label">駐車場</span><span class="info-value">フロイデの駐車場にお停めください。</span></div>
       <div class="info-item"><span class="info-label">対象</span><span class="info-value">新中1・新中2・新中3の生徒と保護者の方<span class="info-sub">保護者の方のみのご参加も歓迎です。</span></span></div>
       <div class="info-item"><span class="info-label">参加費</span><span class="info-value">無料</span></div>
@@ -749,10 +749,10 @@ const SESSIONS = [
   { id: 'setsumeikai-chu3',     label: '14:20〜15:30　公立中学 新中3向け' },
 ];
 /* 自動返信メールの文面 */
-const EVENT_PLACE = '犬山市民交流センター フロイデ\n説明会・個別相談：203号室／自習室：204号室\n愛知県犬山市松本町4-21（名鉄「犬山駅」から徒歩5分）';
+const EVENT_PLACE = '犬山市民交流センター フロイデ\n説明会・個別相談：204号室／自習室：203号室\n愛知県犬山市松本町4-21（名鉄「犬山駅」から徒歩5分）';
 const EVENT_NOTES = [
   '・お車の方は、フロイデの駐車場にお停めください。',
-  '・当日は13:00から、204号室を自習室として開放しています。お子さまは、いま取り組んでいる教材をお持ちください。',
+  '・当日は13:00から、203号室を自習室として開放しています。お子さまは、いま取り組んでいる教材をお持ちください。',
   '・ご都合が変わった場合は、このメールへの返信またはLINEでお知らせください。',
 ];
 const CONSULT_NOTE = '・個別相談は、ご予約の時間にお越しください。';
@@ -914,7 +914,7 @@ function showDone(d, mailed) {
     ['お名前', d.parent_name + ' 様（生徒：' + d.student_name + ' さん）'],
     ['参加される方', d.who],
     ['個別相談', d.consult_text],
-    ['会場', '犬山市民交流センター フロイデ\n説明会・個別相談：203号室／自習室：204号室\n犬山市松本町4-21'],
+    ['会場', '犬山市民交流センター フロイデ\n説明会・個別相談：204号室／自習室：203号室\n犬山市松本町4-21'],
   ];
   const dl = document.getElementById('doneList');
   rows.forEach(([k, val]) => {
