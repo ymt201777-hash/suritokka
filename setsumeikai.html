@@ -619,9 +619,9 @@ fieldset.field { border: none; }
     <img src="photo_study1f_1.jpg" alt="犬山校の自習室。仕切りのある個別ブースと長机が並んでいる" width="900" height="453" loading="lazy" decoding="async">
     <div class="study-body">
       <h2>自習室を、当日そのまま体験。</h2>
-      <p class="study-time">当日13:00から、203号室を自習室として開放</p>
+      <p class="study-time">当日13:00から、一部屋を自習室として開放</p>
       <p>塾で伸びるかどうかは、授業のない時間にどれだけ自分で解くかで決まります。だから当塾は、自習室を毎日8:00から22:00まで、年中無休で開けています。</p>
-      <p>説明会の日も、一部屋をまるごと自習室にします。保護者の方が説明を聞いている間も、個別相談を待つ間も、お子さまは勉強を進められます。ぜひ、いま取り組んでいる教材を持ってお越しください。</p>
+      <p>説明会の日も、一部屋をまるごと自習室にします。保護者の方が説明を聞いている間も、個別相談を待つ間も、お子さまは勉強を進められます。学校の教材や問題集など、やりたい勉強を自由に持ってきてください。</p>
       <p class="study-cap">写真は犬山校の自習室です。当日の会場はフロイデの一室になります。</p>
     </div>
   </div>
@@ -630,7 +630,7 @@ fieldset.field { border: none; }
     <div class="section-label">開催概要</div>
     <div class="info-grid">
       <div class="info-item"><span class="info-label">日時</span><span class="info-value">2027年1月24日（日）13:00〜<span class="info-sub">ご希望の時間帯だけの参加で大丈夫です。</span></span></div>
-      <div class="info-item"><span class="info-label">会場</span><span class="info-value">犬山市民交流センター フロイデ<br>説明会・個別相談：204号室／自習室：203号室<span class="info-sub">愛知県犬山市松本町4-21（名鉄「犬山駅」から徒歩5分）<br><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%8A%AC%E5%B1%B1%E5%B8%82%E6%B0%91%E4%BA%A4%E6%B5%81%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%95%E3%83%AD%E3%82%A4%E3%83%87" target="_blank" rel="noopener">地図を見る</a>　※当塾の校舎ではありませんので、ご注意ください。</span></span></div>
+      <div class="info-item"><span class="info-label">会場</span><span class="info-value">犬山市民交流センター フロイデ 203・204号室<span class="info-sub">部屋割りは当日、会場でご案内します。<br>愛知県犬山市松本町4-21（名鉄「犬山駅」から徒歩5分）<br><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%8A%AC%E5%B1%B1%E5%B8%82%E6%B0%91%E4%BA%A4%E6%B5%81%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%95%E3%83%AD%E3%82%A4%E3%83%87" target="_blank" rel="noopener">地図を見る</a>　※当塾の校舎ではありませんので、ご注意ください。</span></span></div>
       <div class="info-item"><span class="info-label">駐車場</span><span class="info-value">フロイデの駐車場にお停めください。</span></div>
       <div class="info-item"><span class="info-label">対象</span><span class="info-value">新中1・新中2・新中3の生徒と保護者の方<span class="info-sub">保護者の方のみのご参加も歓迎です。</span></span></div>
       <div class="info-item"><span class="info-label">参加費</span><span class="info-value">無料</span></div>
@@ -665,6 +665,9 @@ fieldset.field { border: none; }
           <div class="field"><label for="f-who">参加される方<span class="req">必須</span></label>
             <select id="f-who" name="who"><option value="">選択してください</option><option>保護者と生徒</option><option>保護者のみ</option><option>生徒のみ</option></select></div>
         </div>
+        <div class="field"><label for="f-study">自習室の体験<span class="req">必須</span></label>
+          <p class="field-note">説明会の前後や、保護者の方がお話を聞いている間に、お子さまが勉強できる部屋です。学校の教材など、やりたい勉強をお持ちください。</p>
+          <select id="f-study" name="study"><option value="">選択してください</option><option>利用する</option><option>利用しない</option></select></div>
         <div class="field-row">
           <div class="field"><label for="f-tel">電話番号<span class="req">必須</span></label><input id="f-tel" type="tel" name="phone" autocomplete="tel"></div>
           <div class="field"><label for="f-mail">メールアドレス<span class="req">必須</span></label><input id="f-mail" type="email" name="email" autocomplete="email"></div>
@@ -749,12 +752,13 @@ const SESSIONS = [
   { id: 'setsumeikai-chu3',     label: '14:20〜15:30　公立中学 新中3向け' },
 ];
 /* 自動返信メールの文面 */
-const EVENT_PLACE = '犬山市民交流センター フロイデ\n説明会・個別相談：204号室／自習室：203号室\n愛知県犬山市松本町4-21（名鉄「犬山駅」から徒歩5分）';
+const EVENT_PLACE = '犬山市民交流センター フロイデ 203・204号室（部屋割りは当日ご案内します）\n愛知県犬山市松本町4-21（名鉄「犬山駅」から徒歩5分）';
 const EVENT_NOTES = [
   '・お車の方は、フロイデの駐車場にお停めください。',
-  '・当日は13:00から、203号室を自習室として開放しています。お子さまは、いま取り組んでいる教材をお持ちください。',
   '・ご都合が変わった場合は、このメールへの返信またはLINEでお知らせください。',
 ];
+const STUDY_NOTE_YES = '・自習室は13:00から開いています。学校の教材や問題集など、やりたい勉強を自由にお持ちください。';
+const STUDY_NOTE_NO = '・自習室は、当日のご希望でもお使いいただけます（13:00から）。';
 const CONSULT_NOTE = '・個別相談は、ご予約の時間にお越しください。';
 /* 個別相談：15分＋予備5分の20分間隔・先着順。空き状況は申込シートの「個別相談予約」タブが正
    （シートの行を消すと枠が戻り、「時間」列に書き足すと埋まる）。
@@ -790,7 +794,7 @@ function getFormData() {
     parent_phone: v('phone'),
     message: v('message'),
     course_count: picked.length,
-    course_list: lines + '\n\n【参加される方】' + v('who') + '\n【お住まいの県】' + v('pref') + '\n【個別相談】\n' + consult
+    course_list: lines + '\n\n【参加される方】' + v('who') + '\n【お住まいの県】' + v('pref') + '\n【自習室の体験】' + v('study') + '\n【個別相談】\n' + consult
       + '\n【ご連絡事項・相談したいこと】\n' + (v('message') || 'なし'),   // 塾宛テンプレートに message 欄がないのでここに入れる
     course_ids: picked.map(s => s.id).join(','),
     mock_count: '', mock_list: '（選択なし）', mock_ids: '',
@@ -802,10 +806,11 @@ function getFormData() {
     /* 自動返信（説明会用の本文）・画面表示・入力チェック用 */
     is_event: 'true',
     event_place: EVENT_PLACE,
-    event_notes: (consult === '予約なし' ? EVENT_NOTES : [CONSULT_NOTE, ...EVENT_NOTES]).join('\n'),
+    event_notes: [...(consult === '予約なし' ? [] : [CONSULT_NOTE]), v('study') === '利用する' ? STUDY_NOTE_YES : STUDY_NOTE_NO, ...EVENT_NOTES].join('\n'),
     sessions_text: picked.map(s => s.label).join('\n'),
     consult_text: consult,
     consult_slot: v('consult'),
+    study: v('study'),
     pref: v('pref'), who: v('who'),
   };
 }
@@ -821,6 +826,7 @@ function validate(d) {
     ['school', d.school, '学校名を入力してください。'],
     ['pref', d.pref, 'お住まいの県を選択してください。'],
     ['who', d.who, '参加される方を選択してください。'],
+    ['study', d.study, '自習室の体験について選択してください。'],
     ['phone', d.parent_phone, '電話番号を入力してください。'],
     ['email', d.email, 'メールアドレスを入力してください。'],
   ];
@@ -913,8 +919,9 @@ function showDone(d, mailed) {
     ['参加する時間帯', d.sessions_text],
     ['お名前', d.parent_name + ' 様（生徒：' + d.student_name + ' さん）'],
     ['参加される方', d.who],
+    ['自習室の体験', d.study],
     ['個別相談', d.consult_text],
-    ['会場', '犬山市民交流センター フロイデ\n説明会・個別相談：204号室／自習室：203号室\n犬山市松本町4-21'],
+    ['会場', '犬山市民交流センター フロイデ 203・204号室\n犬山市松本町4-21'],
   ];
   const dl = document.getElementById('doneList');
   rows.forEach(([k, val]) => {
