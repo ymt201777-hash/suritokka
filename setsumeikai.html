@@ -857,7 +857,7 @@ function renderSlots() {
     `<label class="slot"><input type="radio" name="consult" value=""${keep ? '' : ' checked'}><span>予約しない</span></label>` +
     CONSULT_SLOTS.map(s => {
       const full = booked.has(s);
-      return `<label class="slot"><input type="radio" name="consult" value="${s}"${full || !slotsReady ? ' disabled' : ''}${s === keep ? ' checked' : ''}><span>${s}${full ? '<small>予約済み</small>' : ''}</span></label>`;
+      return `<label class="slot"><input type="radio" name="consult" value="${s}"${full || !slotsReady ? ' disabled' : ''}${s === keep ? ' checked' : ''}><span>${s}${full ? '<small>受付終了</small>' : ''}</span></label>`;
     }).join('');
 }
 
