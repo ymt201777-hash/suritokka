@@ -494,6 +494,16 @@ footer { flex-direction: column; gap: 30px; text-align: center; }
   .footer-nap-campus { display: block; min-width: 0; text-align: center; margin-bottom: 2px; }
   .footer-bottom { flex-direction: column; gap: 14px; }
 }
+
+/* メニューが8項目あるので、タブレット幅と背の低いスマホでは間隔を詰める */
+@media (min-width: 769px) and (max-width: 1023px) {
+  nav { padding: 0 28px; }
+  nav a { white-space: nowrap; }
+  .nav-links { gap: 12px; }
+}
+@media (max-width: 768px) and (max-height: 660px) {
+  .mobile-menu { gap: 16px; }
+}
 </style>
 <script type="application/ld+json">
 {
@@ -525,6 +535,7 @@ footer { flex-direction: column; gap: 30px; text-align: center; }
     <li><a href="/results">合格実績</a></li>
     <li><a href="/courses">通常授業</a></li>
     <li><a href="/intensive">季節講習</a></li>
+    <li><a href="/setsumeikai">入塾説明会</a></li>
     <li><a href="/inuyama">犬山校</a></li>
     <li><a href="/iwakura">岩倉校</a></li>
     <li><a href="/booking" class="nav-cta">体験予約</a></li>
@@ -540,6 +551,7 @@ footer { flex-direction: column; gap: 30px; text-align: center; }
   <a href="/results">合格実績</a>
   <a href="/courses">通常授業</a>
   <a href="/intensive">季節講習</a>
+  <a href="/setsumeikai">入塾説明会</a>
   <a href="/inuyama">犬山校</a>
   <a href="/iwakura">岩倉校</a>
   <a href="/booking" class="mobile-cta">体験予約</a>
